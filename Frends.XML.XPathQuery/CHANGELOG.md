@@ -4,7 +4,7 @@
 ### Changed
 - Added .NET 10 alongside .NET 8 for the Task and tests.
 - Updated Frends.Saxon.Activation from 1.1.4 to 1.2.0 and SaxonCS from 12.5.0 to 12.10.0.
-- Updated project dependencies
+- Updated other project dependencies to maintain up-to-date versions.
 
 ## [2.3.0] - 2026-11-03
 ### Added

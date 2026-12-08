@@ -8,7 +8,7 @@ namespace Frends.Xml.Validate.Tests;
 [TestFixture]
 public class Tests
 {
-   private const string SimpleXsd = @"<xsd:schema xmlns:xsd=""http://www.w3.org/2001/XMLSchema""
+    private const string SimpleXsd = @"<xsd:schema xmlns:xsd=""http://www.w3.org/2001/XMLSchema""
                                                 targetNamespace=""urn:books""
                                                 xmlns:bks=""urn:books"">
 
@@ -36,10 +36,10 @@ public class Tests
                                       </xsd:complexType>
                                     </xsd:schema>";
 
-   [Test]
-   public void TestValidationFailWithMessage()
-   {
-      const string simpleXml = @"<?xml version=""1.0""?>
+    [Test]
+    public void TestValidationFailWithMessage()
+    {
+        const string simpleXml = @"<?xml version=""1.0""?>
                                     <x:books xmlns:x=""urn:books"">
                                        <book id=""bk001"">
                                           <author>Writer</author>
@@ -59,20 +59,20 @@ public class Tests
                                        </book>
                                     </x:books>";
 
-      var result = Xml.Validate(
-          new Input { Xml = simpleXml, XsdSchemas = new[] { SimpleXsd } },
-          new Options(),
-          CancellationToken.None);
-      ClassicAssert.IsFalse(result.IsValid);
-      ClassicAssert.IsTrue(result.Success);
-      ClassicAssert.IsTrue(result.Error != null &&
-                    result.Error.Message.Contains("The element 'book' has invalid child element 'review'."));
-   }
+        var result = Xml.Validate(
+            new Input { Xml = simpleXml, XsdSchemas = new[] { SimpleXsd } },
+            new Options(),
+            CancellationToken.None);
+        ClassicAssert.IsFalse(result.IsValid);
+        ClassicAssert.IsTrue(result.Success);
+        ClassicAssert.IsTrue(result.Error != null &&
+                      result.Error.Message.Contains("The element 'book' has invalid child element 'review'."));
+    }
 
-   [Test]
-   public void TestValidationErrorIsReturnedWhenThrowingIsDisabled()
-   {
-      const string schema = @"<xs:schema xmlns:xs=""http://www.w3.org/2001/XMLSchema"">
+    [Test]
+    public void TestValidationErrorIsReturnedWhenThrowingIsDisabled()
+    {
+        const string schema = @"<xs:schema xmlns:xs=""http://www.w3.org/2001/XMLSchema"">
                                 <xs:element name=""root"">
                                   <xs:complexType>
                                     <xs:sequence>
@@ -82,20 +82,20 @@ public class Tests
                                 </xs:element>
                               </xs:schema>";
 
-      var result = Xml.Validate(
-          new Input { Xml = "<root />", XsdSchemas = new[] { schema } },
-          new Options { ThrowOnValidationErrors = true, ThrowErrorOnFailure = false },
-          CancellationToken.None);
+        var result = Xml.Validate(
+            new Input { Xml = "<root />", XsdSchemas = new[] { schema } },
+            new Options { ThrowOnValidationErrors = true, ThrowErrorOnFailure = false },
+            CancellationToken.None);
 
-      ClassicAssert.IsFalse(result.Success);
-      ClassicAssert.IsFalse(result.IsValid);
-      ClassicAssert.IsNotNull(result.Error);
-   }
+        ClassicAssert.IsFalse(result.Success);
+        ClassicAssert.IsFalse(result.IsValid);
+        ClassicAssert.IsNotNull(result.Error);
+    }
 
-   [Test]
-   public void TestValidationSucceeds()
-   {
-      const string simpleXml = @"<?xml version=""1.0""?>
+    [Test]
+    public void TestValidationSucceeds()
+    {
+        const string simpleXml = @"<?xml version=""1.0""?>
                                     <x:books xmlns:x=""urn:books"">
                                        <book id=""bk001"">
                                           <author>Writer</author>
@@ -116,10 +116,10 @@ public class Tests
                                        </book>
                                     </x:books>";
 
-      var result = Xml.Validate(
-          new Input { Xml = simpleXml, XsdSchemas = new[] { SimpleXsd } },
-          new Options(),
-          CancellationToken.None);
-      ClassicAssert.IsTrue(result.IsValid);
-   }
+        var result = Xml.Validate(
+            new Input { Xml = simpleXml, XsdSchemas = new[] { SimpleXsd } },
+            new Options(),
+            CancellationToken.None);
+        ClassicAssert.IsTrue(result.IsValid);
+    }
 }

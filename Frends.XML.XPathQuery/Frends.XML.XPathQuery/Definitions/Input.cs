@@ -1,4 +1,4 @@
-﻿namespace Frends.XML.XPathQuery.Definitions;
+namespace Frends.XML.XPathQuery.Definitions;
 
 /// <summary>
 /// Query task input.

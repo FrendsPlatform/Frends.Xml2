@@ -38,6 +38,7 @@
     </ItemGroup>
     <ItemGroup>
         <AdditionalFiles Include="FrendsTaskMetadata.json"/>
+        <Content Include="migration.json" PackagePath="/" Pack="true"/>
         <None Include="FrendsTaskMetadata.json" Pack="true" PackagePath="/">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>

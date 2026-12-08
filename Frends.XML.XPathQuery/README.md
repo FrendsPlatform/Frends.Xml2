@@ -1,7 +1,7 @@
 # Frends.XML.XPathQuery
 
 License: CHECK [LICENSE](LICENSE.md) FILE
-[![Build](https://github.com/FrendsPlatform/Frends.Xml2/actions/workflows/XPathQuery_main.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.Xml2/actions)
+[![Build](https://github.com/FrendsPlatform/Frends.Xml2/actions/workflows/XPathQuery_main_release.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.Xml2/actions)
 ![MyGet](https://img.shields.io/myget/frends-tasks/v/Frends.XML.XPathQuery)
 ![Coverage](https://app-github-custom-badges.azurewebsites.net/Badge?key=FrendsPlatform/Frends.Xml2/Frends.XML.XPathQuery|main)
 

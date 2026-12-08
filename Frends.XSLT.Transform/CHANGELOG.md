@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.1.0] - 2026-12-08
+### Changed
+- Kept .NET 8 and .NET 10 targets for the Task and tests.
+- Updated project dependencies
+
 ## [3.0.0] - 2026-11-03
 ### Changed
 - The Task now targets .NET 8.

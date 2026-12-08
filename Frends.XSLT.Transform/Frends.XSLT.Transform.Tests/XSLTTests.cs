@@ -1,7 +1,6 @@
-using System;
-using System.IO;
 using Frends.XSLT.Transform.Definitions;
 using NUnit.Framework;
+using NUnit.Framework.Legacy;
 
 namespace Frends.XSLT.Transform.Tests;
 
@@ -25,7 +24,7 @@ public class XSLTTests
                                 </xsl:stylesheet>";
 
         var res = XSLT.Transform(new Input { XML = transformXml, XSLT = xslt }, new Options { EnableExternalEntities = false }, CancellationToken.None);
-        Assert.AreEqual(
+        ClassicAssert.AreEqual(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>Hello, World!<DIV>from <I>An XSLT Programmer</I></DIV>",
             res.XML);
     }
@@ -44,7 +43,7 @@ public class XSLTTests
                                 </xsl:stylesheet>";
 
         var res = XSLT.Transform(new Input { XML = transformXml, XSLT = xslt }, new Options { EnableExternalEntities = false }, CancellationToken.None);
-        Assert.AreEqual(
+        ClassicAssert.AreEqual(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?><out>Ä</out>",
             res.XML);
     }
@@ -64,7 +63,7 @@ public class XSLTTests
 
         var res = XSLT.Transform(new Input { XML = transformXml, XSLT = xslt }, new Options { EnableExternalEntities = false }, CancellationToken.None);
 
-        Assert.AreEqual(
+        ClassicAssert.AreEqual(
             string.Format("<?xml version=\"1.0\" encoding=\"UTF-8\"?><out>foo  {0}{0}bar</out>", Environment.NewLine),
             res.XML);
     }
@@ -93,7 +92,7 @@ public class XSLTTests
             new Options { EnableExternalEntities = false },
             CancellationToken.None);
 
-        Assert.AreEqual(
+        ClassicAssert.AreEqual(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?><out>foo</out>",
             res.XML);
     }
@@ -126,7 +125,7 @@ public class XSLTTests
             new Options { EnableExternalEntities = false },
             CancellationToken.None);
 
-        Assert.AreEqual(
+        ClassicAssert.AreEqual(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?><out/>",
             res.XML);
     }
@@ -146,7 +145,7 @@ public class XSLTTests
 
         var res = XSLT.Transform(new Input { XML = transformXml, XSLT = xslt }, new Options { EnableExternalEntities = false }, CancellationToken.None);
 
-        Assert.AreEqual(// no newline caused by empty tag
+        ClassicAssert.AreEqual(// no newline caused by empty tag
             @"<?xml version=""1.0"" encoding=""UTF-8""?>",
             res.XML);
     }
@@ -180,7 +179,7 @@ public class XSLTTests
 
         var result = XSLT.Transform(input, options, CancellationToken.None);
 
-        Assert.IsFalse(result.XML.Contains("/etc/passwd"), "The external entity should not resolve to its system value.");
+        ClassicAssert.IsFalse(result.XML.Contains("/etc/passwd"), "The external entity should not resolve to its system value.");
     }
 
     [Test]
@@ -216,7 +215,7 @@ public class XSLTTests
 
         var result = XSLT.Transform(input, options, CancellationToken.None);
 
-        Assert.IsTrue(result.XML.Contains(externalEntityContent), "The external entity content should be included in the transformed XML.");
+        ClassicAssert.IsTrue(result.XML.Contains(externalEntityContent), "The external entity content should be included in the transformed XML.");
 
         File.Delete(tempFilePath);
     }
@@ -243,14 +242,15 @@ public class XSLTTests
             new Options { EnableExternalEntities = true },
             CancellationToken.None);
 
-        Assert.DoesNotThrow(
-            () =>
+        Assert.That(
+            (Action)(() =>
             {
                 using (FileStream fs = new FileStream(externalFilePath, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
                 {
                     fs.WriteByte(0);
                 }
-            },
+            }),
+            Throws.Nothing,
             "file blocked");
 
         if (File.Exists(externalFilePath)) File.Delete(externalFilePath);

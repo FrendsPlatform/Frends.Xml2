@@ -23,4 +23,4 @@ jobs:
       badge_service_api_key: ${{ secrets.BADGE_SERVICE_API_KEY }}
       target_feed_api_key: ${{ secrets.TASKS_TEST_FEED_API_KEY }}
       source_feed_api_key: ${{ secrets.FSP_BUILD_TIME_NUGET_FEED_API_KEY }}
-      source_feed_url: ${{ secrets.FSP_BUILD_TIME_NUGET_FEED_URL }}
+      source_feed_url: ${{ vars.FSP_BUILD_TIME_NUGET_FEED_URL }}

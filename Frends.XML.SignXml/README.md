@@ -2,7 +2,7 @@
 A Frends task to sign an XML document
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Build](https://github.com/FrendsPlatform/Frends.Xml2/actions/workflows/Frends.XML.SignXml_build_and_test_on_push.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.Xml2/actions)
+[![Build](https://github.com/FrendsPlatform/Frends.Xml2/actions/workflows/SignXml_main_release.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.Xml2/actions)
 ![Coverage](https://app-github-custom-badges.azurewebsites.net/Badge?key=FrendsPlatform/Frends.Xml2/Frends.XML.SignXml|main)
 
 ## Installing

@@ -1,6 +1,24 @@
 # Changelog
 
-## [2.0.0] - 2026-11-03
+## [2.1.0] - 2026-12-08
+
+### Important
+- Version 2.0.0 has been unlisted from the feed. It changed the Task parameters
+  but did not include migration data. Use 2.1.0 instead.
+- Updating from 1.x to 2.1.0 currently requires manual parameter changes. See
+  "Breaking changes" under 2.0.0 for each change (old name → new name).
+- This package includes migration data (`migration.json`). In an upcoming version, Frends will apply these parameter changes automatically when you
+  update the Task. Until then the data is not used.
+
+### Changed
+- Added .NET 10 alongside .NET 8 for the Task and tests.
+- Updated project dependencies
+
+## [2.0.0] - 2026-11-03 (UNLISTED, use 2.1.0)
+
+> This version is no longer available in the feed. Use 2.1.0, which includes the
+> automatic migration for these changes.
+
 ### Changed
 - **[Breaking Change]** Merged the `Output` parameter group into `Input`; `OutputType`, `OutputFilePath`, `OutputEncoding` and `AddSignatureToSourceFile` are now found in the `Input` tab.
 - **[Breaking Change]** The task now returns a result object containing `Success`, `Output` and `Error`. The signed XML or the output file path, previously returned in `Result`, is now in `Output`.

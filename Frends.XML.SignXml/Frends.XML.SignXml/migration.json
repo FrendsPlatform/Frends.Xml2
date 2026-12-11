@@ -1,0 +1,33 @@
+[
+  {
+    "Task": "Frends.XML.SignXml",
+    "Migrations": [
+      {
+        "Version": "2.0.0",
+        "Description": "Move output parameters into Input and preserve existing failure behavior.",
+        "Migration": [
+          {
+            "Type": "Copy",
+            "Source": "Output.OutputType",
+            "Target": "Input.OutputType"
+          },
+          {
+            "Type": "Copy",
+            "Source": "Output.OutputFilePath",
+            "Target": "Input.OutputFilePath"
+          },
+          {
+            "Type": "Copy",
+            "Source": "Output.OutputEncoding",
+            "Target": "Input.OutputEncoding"
+          },
+          {
+            "Type": "Copy",
+            "Source": "Output.AddSignatureToSourceFile",
+            "Target": "Input.AddSignatureToSourceFile"
+          }
+        ]
+      }
+    ]
+  }
+]

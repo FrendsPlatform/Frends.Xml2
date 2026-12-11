@@ -1,4 +1,4 @@
-﻿namespace Frends.XML.ConvertJsonToXml.Definitions;
+namespace Frends.XML.ConvertJsonToXml.Definitions;
 
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;

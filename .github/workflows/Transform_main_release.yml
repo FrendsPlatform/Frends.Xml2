@@ -1,0 +1,26 @@
+name: Transform main release
+permissions:
+  contents: write
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Frends.XSLT.Transform/**'
+      - '.github/workflows/Transform*.yml'
+  workflow_dispatch:
+
+jobs:
+  main_pipeline:
+    uses: FrendsPlatform/FrendsTasks/.github/workflows/official_task_pipeline.yml@main
+    with:
+      workflow_mode: main
+      os: all
+      workdir: Frends.XSLT.Transform
+      dotnet_version: 10.0.x
+    secrets:
+      badge_service_api_key: ${{ secrets.BADGE_SERVICE_API_KEY }}
+      target_feed_api_key: ${{ secrets.TASKS_FEED_API_KEY }}
+      source_feed_api_key: ${{ secrets.FSP_BUILD_TIME_NUGET_FEED_API_KEY }}
+      source_feed_url: ${{ vars.FSP_BUILD_TIME_NUGET_FEED_URL }}

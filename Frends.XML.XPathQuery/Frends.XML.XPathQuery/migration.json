@@ -1,0 +1,12 @@
+[
+  {
+    "Task": "Frends.XML.XPathQuery",
+    "Migrations": [
+      {
+        "Version": "1.0.0",
+        "Description": "",
+        "Migration": []
+      }
+    ]
+  }
+]

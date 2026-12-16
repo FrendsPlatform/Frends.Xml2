@@ -13,9 +13,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		LICENSE.md = LICENSE.md
 		README.md = README.md
 		replace_license_key.ps1 = replace_license_key.ps1
-		..\.github\workflows\Transform_main_release.yml = ..\.github\workflows\Transform_main_release.yml
-		..\.github\workflows\Transform_quick_release.yml = ..\.github\workflows\Transform_quick_release.yml
-		..\.github\workflows\Transform_test_publish.yml = ..\.github\workflows\Transform_test_publish.yml
+		..\.github\workflows\Transform.yml = ..\.github\workflows\Transform.yml
 	EndProjectSection
 EndProject
 Global

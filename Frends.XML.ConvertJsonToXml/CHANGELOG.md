@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.4.0] - 2026-12-08
+### Changed
+- Added .NET 10 alongside .NET 8 for the Task and tests.
+- Updated project dependencies
+
 ## [1.3.0] - 2026-11-03
 ### Changed
 - Added `Options` parameter to the Task.

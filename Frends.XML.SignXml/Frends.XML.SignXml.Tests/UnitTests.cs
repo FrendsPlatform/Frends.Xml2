@@ -8,9 +8,6 @@ using NUnit.Framework.Legacy;
 internal class UnitTests
 {
     [TestFixture]
-#if !_WINDOWS
-    [Ignore("No .pfx file")] // Signature creation not working in Linux.
-#endif
     public class SigningTaskTest
     {
         private readonly string privateKeyPassword = "password";

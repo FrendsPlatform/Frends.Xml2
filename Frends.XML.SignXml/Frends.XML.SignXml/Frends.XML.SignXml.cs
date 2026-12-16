@@ -62,7 +62,14 @@ public static class XML
             switch (input.SigningStrategy)
             {
                 case SigningStrategyType.PrivateKeyCertificate:
+#if NET9_0_OR_GREATER
+                    var cert = X509CertificateLoader.LoadPkcs12FromFile(
+                        input.CertificatePath,
+                        input.PrivateKeyPassword,
+                        X509KeyStorageFlags.Exportable);
+#else
                     var cert = new X509Certificate2(input.CertificatePath, input.PrivateKeyPassword, X509KeyStorageFlags.Exportable);
+#endif
                     signedXml.SigningKey = cert.GetRSAPrivateKey();
 
                     // Public key certificate is submitted with the XML document.

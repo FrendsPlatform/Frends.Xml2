@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.0] - 2026-12-08
+### Changed
+- Added .NET 10 alongside .NET 8 for the Task and tests.
+- Updated System.Text.Encoding.CodePages from 9.0.3 to 10.0.15
+- Updated other project dependencies to maintain up to date versions
+
 ## [2.0.0] - 2026-11-03
 ### Changed
 - Task now targets .NET 8.

@@ -6,7 +6,7 @@ namespace Frends.XML.XPathQuery.Definitions;
 /// <summary>
 /// Query task options.
 /// </summary>
-public class  Options
+public class Options
 {
     /// <summary>
     /// Throw an exception if no results returned by query

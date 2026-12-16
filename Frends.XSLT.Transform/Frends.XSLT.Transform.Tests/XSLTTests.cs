@@ -191,7 +191,7 @@ public class XSLTTests
 
         string xmlWithExternalEntityReference = @"<?xml version=""1.0"" encoding=""UTF-8""?>
                                 <!DOCTYPE root [
-                                              <!ENTITY ext SYSTEM ""file:///" + tempFilePath.Replace("\\", "/") + @""">
+                                              <!ENTITY ext SYSTEM """ + new Uri(tempFilePath).AbsoluteUri + @""">
                                             ]>
                                             <root>&ext;</root>";
 

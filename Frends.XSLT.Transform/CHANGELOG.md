@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.2.0] - 2026-12-17
+### Changed
+- Added framework-specific package references for .NET 8 and .NET 10.
+- Updated dependencies to address security vulnerabilities.
+
 ## [3.1.0] - 2026-12-08
 ### Changed
 - Kept .NET 8 and .NET 10 targets for the Task and tests.

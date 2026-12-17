@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
@@ -7,7 +7,7 @@
         <AssemblyName>Frends.XSLT.Transform</AssemblyName>
         <RootNamespace>Frends.XSLT.Transform</RootNamespace>
 
-        <Version>3.1.0</Version>
+        <Version>3.2.0</Version>
         <Authors>Frends</Authors>
         <Copyright>Frends</Copyright>
         <Company>Frends</Company>
@@ -20,6 +20,21 @@
         <RepositoryUrl>https://github.com/FrendsPlatform/Frends.Xml2/tree/main/Frends.XSLT.Transform</RepositoryUrl>
     </PropertyGroup>
 
+    <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+        <PackageReference Include="SaxonCS" Version="12.5.0" />
+        <PackageReference Include="Frends.Saxon.Activation" Version="1.1.4"/>
+        <!-- Override vulnerable transitive dependencies of SaxonCS 12.5.0 -->
+        <PackageReference Include="System.Security.Cryptography.Xml" Version="8.0.5" />
+        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" />
+        <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="8.0.1" />
+        <PackageReference Include="AngleSharp" Version="1.11.1" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+        <PackageReference Include="SaxonCS" Version="12.10.0" />
+        <PackageReference Include="Frends.Saxon.Activation" Version="1.2.0"/>
+    </ItemGroup>
+
     <ItemGroup>
         <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
             <PrivateAssets>all</PrivateAssets>
@@ -29,8 +44,6 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Frends.Saxon.Activation" Version="1.2.0"/>
-        <PackageReference Include="SaxonCS" Version="12.10.0"/>
         <PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.7"/>
     </ItemGroup>
     <ItemGroup>

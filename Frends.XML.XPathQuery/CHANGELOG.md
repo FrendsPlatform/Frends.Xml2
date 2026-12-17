@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0] - 2026-12-17
+
+### Changed
+
+- Added framework-specific package references for .NET 8 and .NET 10.
+- Updated dependencies to address security vulnerabilities.
+
 ## [2.4.0] - 2026-12-08
 
 ### Important

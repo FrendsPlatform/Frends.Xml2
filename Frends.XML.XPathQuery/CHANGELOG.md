@@ -4,8 +4,10 @@
 
 ### Changed
 
-- Added framework-specific package references for .NET 8 and .NET 10.
-- Updated dependencies to address security vulnerabilities.
+- The task now uses a different SaxonCS version depending on the .NET target framework of the Frends Process:
+  - Processes targeting .NET 8 use SaxonCS 12.5.0.
+  - Processes targeting .NET 10 use SaxonCS 12.10.0.
+- Updated dependencies to address security vulnerabilities
 
 ## [2.4.0] - 2026-12-08
 

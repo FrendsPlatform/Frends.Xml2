@@ -1,7 +1,5 @@
 namespace Frends.XML.SignXml.Definitions;
 
-using System;
-
 /// <summary>
 /// Can be either a file or an XML string.
 /// </summary>
@@ -46,7 +44,7 @@ public enum XmlEnvelopingType
 public enum XmlSignatureMethod
 {
     /// <summary>
-    /// RSA with SHA-1.
+    /// RSA with SHA-1 (legacy; retained for compatibility).
     /// </summary>
     RSASHA1,
 
@@ -103,7 +101,7 @@ public enum TransformMethod
 public enum DigestMethod
 {
     /// <summary>
-    /// SHA-1 hashing algorithm.
+    /// SHA-1 hashing algorithm (legacy; retained for compatibility).
     /// </summary>
     SHA1,
 

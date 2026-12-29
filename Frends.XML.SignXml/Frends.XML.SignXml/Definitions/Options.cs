@@ -23,14 +23,16 @@ public class Options
     /// <summary>
     /// Signature methods to be used with signing.
     /// </summary>
-    /// <example>RSASHA1</example>
-    public XmlSignatureMethod XmlSignatureMethod { get; set; }
+    /// <example>RSASHA256</example>
+    [DefaultValue(XmlSignatureMethod.RSASHA256)]
+    public XmlSignatureMethod XmlSignatureMethod { get; set; } = XmlSignatureMethod.RSASHA256;
 
     /// <summary>
     /// Digest methods to be used.
     /// </summary>
-    /// <example>SHA1</example>
-    public DigestMethod DigestMethod { get; set; }
+    /// <example>SHA256</example>
+    [DefaultValue(DigestMethod.SHA256)]
+    public DigestMethod DigestMethod { get; set; } = DigestMethod.SHA256;
 
     /// <summary>
     /// Transform methods to be used.

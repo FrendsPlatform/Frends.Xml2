@@ -1,8 +1,7 @@
-namespace Frends.XML.SignXml.Tests;
-
 using Frends.XML.SignXml.Definitions;
 using NUnit.Framework;
-using NUnit.Framework.Legacy;
+
+namespace Frends.XML.SignXml.Tests;
 
 [TestFixture]
 internal class UnitTests
@@ -13,6 +12,15 @@ internal class UnitTests
         private readonly string privateKeyPassword = "password";
         private string workingDirectory;
         private string certificatePath;
+
+        [Test]
+        public void Options_ShouldDefaultToRecommendedAlgorithms()
+        {
+            var options = new Options();
+
+            Assert.That(options.XmlSignatureMethod, Is.EqualTo(XmlSignatureMethod.RSASHA256));
+            Assert.That(options.DigestMethod, Is.EqualTo(DigestMethod.SHA256));
+        }
 
         [SetUp]
         public void Setup()
@@ -60,7 +68,9 @@ internal class UnitTests
         [TestCase(XmlSignatureMethod.RSASHA1, DigestMethod.SHA1)]
         [TestCase(XmlSignatureMethod.RSASHA384, DigestMethod.SHA384)]
         [TestCase(XmlSignatureMethod.RSASHA512, DigestMethod.SHA512)]
-        public void SignXml_ShouldSupportSignatureAndDigestAlgorithms(XmlSignatureMethod signatureMethod, DigestMethod digestMethod)
+        public void SignXml_ShouldSupportSignatureAndDigestAlgorithms(
+            XmlSignatureMethod signatureMethod,
+            DigestMethod digestMethod)
         {
             var input = new Input
             {

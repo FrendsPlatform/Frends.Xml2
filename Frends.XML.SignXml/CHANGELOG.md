@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.2.0] - 2026-29-12
+
+### Changed
+- The default XML signature method is now RSA-SHA256 and the default digest method is SHA-256. Existing processes retain their stored selections and are unaffected; the new defaults apply to new or re-edited steps.
+
 ## [2.1.0] - 2026-12-08
 
 ### Important
